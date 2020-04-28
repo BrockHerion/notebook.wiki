@@ -12,4 +12,6 @@ Angular apps are easier to put together when you have a plan going in, like Lego
 * Services and Communication need to define any external services and services within Angular, as well as any HTTP Interceptors needed
 
 
+For styling rules and guidelines, look at [the Angular Style Guide](https://angular.io/guide/styleguide)
+
 
