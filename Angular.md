@@ -17,3 +17,5 @@ For styling rules and guidelines, look at [the Angular Style Guide](https://angu
 ### Organizing Features and Modules
 
 When organizing your folder structure, it is recommended to flatten out your structure and avoid deeply nested components. You can do a hybrid of conventional and flattened structures. You only want to have one module per feature
+
+For routes, you want to separate them out into their own feature-routes.module.ts file and import it into feature.module.ts
