@@ -1,0 +1,1 @@
+Razor is a tool for developing web UI's from Microsoft with the goal of developing applications faster than in MVC 
