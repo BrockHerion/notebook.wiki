@@ -20,4 +20,6 @@ When organizing your folder structure, it is recommended to flatten out your str
 
 For routes, you want to separate them out into their own feature-routes.module.ts file and import it into feature.module.ts
 
-Core folder should contain singleton services for the application while feature services should go in the features folder.
+Core module should contain singleton services for the application while feature services should go in the features folder.
+
+Shared module contains shared pipes, directives, components, widgets of some sort.
