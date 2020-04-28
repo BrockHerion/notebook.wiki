@@ -20,6 +20,18 @@ When organizing your folder structure, it is recommended to flatten out your str
 
 For routes, you want to separate them out into their own feature-routes.module.ts file and import it into feature.module.ts
 
-Core module should contain singleton services for the application while feature services should go in the features folder. Core should only be imported once, in the app module.
+Core module should contain singleton services for the application while feature services should go in the features folder. Core should only be imported once, in the app module. To make sure of this, we can use the following:
+
+```ts
+export class EnsureModuleLoadedOnceGuard {
+
+  constructor(targetModule: any) {
+    if (targetModule) {
+      throw new Error (`${targetModule.constructor.name} has already been loaded.
+         Import this module in the AppModule only.`);
+    }
+  }
+}
+```
 
 Shared module contains shared pipes, directives, components, widgets of some sort.
