@@ -1,0 +1,15 @@
+## Architecture and Best Practices
+
+### Planning the Application Architecture
+
+Angular apps are easier to put together when you have a plan going in, like Lego instructions or a blueprint for a building.
+
+* App overview needs to container overall goals and key requirements
+* App features has key features that need to be focused on
+* Domain security needs to be flexible and takes into account future plans
+* Domain rules contains business rules that the front end must handle
+* Logging will require a service, maybe a console log for local and a cloud based logging system for production
+* Services and Communication need to define any external services and services within Angular, as well as any HTTP Interceptors needed
+
+
+
