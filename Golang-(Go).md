@@ -20,3 +20,5 @@ A collection of packages is known as a _module_
 > A module is a collection of related Go packages that are released together.
 
 Our application needs to be built in a module. When a module is built, it is built as a binary, or a .exe on Windows machines.
+
+## Learning the language
