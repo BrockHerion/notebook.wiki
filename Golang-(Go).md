@@ -24,3 +24,5 @@ A collection of packages is known as a _module_
 Our application needs to be built in a module. When a module is built, it is built as a binary, or a .exe on Windows machines.
 
 ## Learning the language
+
+Go's strength lies in it's ability to process requests quickly and efficiently. Hence, I decided to create a RESTful API to manage spending and planning for upcoming bills and expenses. 
