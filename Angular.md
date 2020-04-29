@@ -34,4 +34,6 @@ export class EnsureModuleLoadedOnceGuard {
 }
 ```
 
+Core can also contain components that are used one by the application. _This is not set in stone however and those components can go under shared as well_.
+
 Shared module contains shared pipes, directives, components, widgets of some sort.
