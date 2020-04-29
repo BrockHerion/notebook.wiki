@@ -15,6 +15,10 @@ ng generate library new-library
 ng build new-library
 ```
 
+_NOTE: Libraries can be used locally or deployed to NPM. They must be built first and contain a dist folder before usage._
+
+### Creating Services, Modules, and Components
+
 ```bash
 # Generate a new component. Use --skipTests as a param to not have unit tests added.
 ng g c component-name
