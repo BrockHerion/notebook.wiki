@@ -1,3 +1,12 @@
+# Angular 2+
+
+## Angular CLI Commands
+
+```bash
+# Generate a new component. Use --skipTests as a param to not have unit tests added.
+ng g c component-name
+```
+
 ## Architecture and Best Practices
 
 ### Planning the Application Architecture
