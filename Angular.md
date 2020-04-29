@@ -2,6 +2,19 @@
 
 ## Angular CLI Commands
 
+### Creating new Projects and Libraries
+
+```bash
+# Create a new project
+ng new project-name
+
+# Create a new library
+ng generate library new-library
+
+# Build the library
+ng build new-library
+```
+
 ```bash
 # Generate a new component. Use --skipTests as a param to not have unit tests added.
 ng g c component-name
