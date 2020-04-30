@@ -55,7 +55,7 @@ IEnumerable<string> filteredList = cities.Where(s => s.StartsWith("L"));
 
 ### Func and Action Types
 
-Func and Action are used to create lambda expressions to be passed into LINQ
+Func and Action can be used to create lambda expressions to be passed into LINQ
 
 Func is delegate type that takes in a parameter(s), T, and returns a value of type TResult. You can use Func to create lambda expressions that can be used by LINQ. The last type declared is always the output. Method bodies can also be used, but they require an explicit return value. Example:
 
