@@ -74,3 +74,57 @@ Action is very similar to Func but does not have a return type. Example:
 ```csharp
 Action<string> sayHello = name => Console.WriteLine($"Hello, {name}")
 ```
+
+### Query vs Method Syntax
+
+The C# compiler will take query syntax and compile down to method syntax. Both support sorting and grouping operations, but there are some things, like Count(), that only method syntax supports.
+
+**Query Syntax**
+
+Query syntax must end in a select statement so LINQ knows what the output data type should be Example:
+
+```csharp
+var evens = 
+    from number in numbers
+    where number % 2 == 0
+    select number;
+```
+
+**Method Syntax**
+
+Method syntax is written using extension methods. It, unlike query, does not require a select statement at the end. You can add it if you want to however. Example:
+
+```csharp
+var evens = numbers.Where(n => n % 2 == 0);
+
+var odds = numbers.Where(n => n % 2 != 0)
+                  .Select(n => n);
+```
+
+### Creating Custom Filters
+
+Creating a custom filter is quite simple. A simple integration of the Where() clause looks as follows:
+
+```csharp
+public static IEnumerable<T> Filter<T>(this IEnumerable<T> source, Func<T, bool> predicate) {
+    var result = new List<T>();
+
+    foreach (var item in source) {
+        if (predicate(item)) result.Add(item);
+    }
+
+    return result;
+}
+```
+
+This works, but it doesn't operate like the default operators do. This is because they use a yield statement. Example:
+
+```csharp
+public static IEnumerable<T> Filter<T>(this IEnumerable<T> source, Func<T, bool> predicate) {
+    foreach (var item in source) {
+        if (predicate(item)) yield return item;
+    }
+}
+```
+
+Here we can see that we aren't using a list, just returning objects as they meet the criteria from the predicate. Yield will give an item back to the caller that has met the criteria and then continue on with the loop.
