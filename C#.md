@@ -1,3 +1,14 @@
+## var
+
+The var keyword in C# lets the compiler infer the data type of a variable. It is very handy when working with tools like LINQ or used in foreach loops. It helps improve readability of code. It does _not_ make the variable dynamically typed, meaning a string cannot suddenly be an int. Example:
+
+```csharp
+var name = "Larry"      // string
+var num1 = 1            // int
+var num2 = 2.5          // double
+var num3 = num1 * num2  // double
+```
+
 ## LINQ
 
 LINQ is a compile time specification that allows queries to be run on data from a wide range of sources, including SQL and XML.
