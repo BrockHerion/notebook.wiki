@@ -134,3 +134,24 @@ public static IEnumerable<T> Filter<T>(this IEnumerable<T> source, Func<T, bool>
 Here we can see that we aren't using a list, just returning objects as they meet the criteria from the predicate. Yield will give an item back to the caller that has met the criteria and then continue on with the loop. This is known as deferred execution, which means LINQ will attempt to do the least amount of work possible. The query will only run when it is used in a foreach loop or any operation that forces execution.
 
 _NOTE* It is important to know which operators are lazy and which execute immediately to prevent LINQ from doing too much work_
+
+### Joins, Grouping & Aggragating
+
+**Joins**
+
+Joins in LINQ are similar to how they work in SQL and are structured similar to from statements. Example:
+
+```csharp
+var query =
+    from car in cars
+    join manufacturer in manufacturers
+        on car.manufacturer equals manufacturer.name
+    orderby car.Combined descending, car.Name ascending
+    select new {
+        manufacturer.Headquarters,
+        car.Name,
+        car.Combined
+    };
+```
+
+_NOTE* LINQ joins only supports equals in queries. You cannot use ==, >=, or <=_ 
