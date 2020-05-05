@@ -215,7 +215,8 @@ var query =
     select new {
         Manufacturer = manufacturer,
         Car = carGroup
-    }
+    } into result
+    group result by result.Manufacturer.Headquarters;
 ```
 
 Method syntax:
@@ -225,5 +226,14 @@ var query =
     manufacturers.GroupJoin(cars, m => m.Name, c => c.Manufacturer, (m, g) => {
         Manufacturer = m,
         Car = g
-    }).OrderBy(m => m.Name);
+    })
+    .GroupBy(m => m.Manufacturer.Headquaters);
+```
+
+**Aggregations**
+
+LINQ has a few aggregation operations that make data manipulation easier. Example:
+
+```csharp
+
 ```
