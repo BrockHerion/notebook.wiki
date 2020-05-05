@@ -155,3 +155,75 @@ var query =
 ```
 
 _NOTE* LINQ joins only supports equals in queries. You cannot use ==, >=, or <=_ 
+
+Joining using method syntax:
+
+```csharp
+var query =
+    cars.Join(manufacturers, 
+              c => c.Manufacturer,
+              m => m.Name,
+              (c, m) => {
+                  m.Headquarters,
+                  c.Name,
+                  c.Combined
+              }) 
+        .OrderByDescending(c => c.Combined)
+        .ThenBy(c => c.Name);
+```
+
+**Grouping**
+
+When working with queries, you can use query or method syntax. A grouping takes the data and separates it into buckets. On those buckets you can run more aggregates on. Each bucket also has a key that represents the field that was grouped on. Example:
+
+```csharp
+var query = 
+    from car in cars
+    group car by car.Manufacturer;
+```
+
+That query be grouped into car manufacturer names. Each bucket can then be further filtered on.
+
+Using an order statement is used as follows:
+
+```csharp
+var query = 
+    from car in cars
+    group car by car.Manufacturer into manufacturer
+    orderby manufacturer.Key
+    select manufacturer;
+```
+
+Using method syntax:
+
+```csharp
+var query = 
+    cars.GroupBy(c => c.Manufacturer.ToUpper())
+        .OrderBy(g => g.Key);
+```
+
+**Group Joining**
+
+Query Syntax:
+
+```csharp
+var query = 
+    from manufacturer in manufacturers
+    join car in cars on manufacturer.Name equals car.Manufacturer
+        into carGroup
+    orderby manufacturer.Name
+    select new {
+        Manufacturer = manufacturer,
+        Car = carGroup
+    }
+```
+
+Method syntax:
+
+```csharp
+var query = 
+    manufacturers.GroupJoin(cars, m => m.Name, c => c.Manufacturer, (m, g) => {
+        Manufacturer = m,
+        Car = g
+    }).OrderBy(m => m.Name);
+```
